@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+.hidden {
+    display: none;
+}
+
+.flex {
+    display: flex;
+}
+
+body {
+    font-family: sans-serif;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+  <div class="max-w-4xl mx-auto">
+    <header class="flex justify-between items-center mb-8">
+      <h1 class="text-2xl font-bold">Lista de Tarefas</h1>
+      <div id="relogio" class="text-lg bg-white px-3 py-1 rounded"></div>
+    </header>
+    <div class="mb-6 flex gap-2">
+      <button class="filtro-btn bg-blue-500 text-white px-3 py-1 rounded" data-filtro="todas">Todas</button>
+      <button class="filtro-btn bg-yellow-500 text-white px-3 py-1 rounded" data-filtro="pendente">Pendentes</button>
+      <button class="filtro-btn bg-green-500 text-white px-3 py-1 rounded" data-filtro="concluida">Concluídas</button>
+      <button id="novaTarefaBtn" class="bg-purple-500 text-white px-3 py-1 rounded ml-auto">Nova Tarefa</button>
+    </div>
+    <div class="bg-white rounded shadow">
+      <table class="w-full">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-2 text-left">Título</th>
+            <th class="p-2 text-left">Descrição</th>
+            <th class="p-2 text-left">Data</th>
+            <th class="p-2 text-left">Situação</th>
+            <th class="p-2 text-left">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaTarefas">
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="modalNovaTarefa" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white rounded p-4 w-80">
+      <h2 class="text-lg font-bold mb-3">Nova Tarefa</h2>
+      <form id="formNovaTarefa">
+        <div class="mb-3">
+          <label class="block mb-1">Título</label>
+          <input type="text" id="tituloTarefa" required class="w-full p-2 border rounded">
+        </div>
+        <div class="mb-3">
+          <label class="block mb-1">Descrição</label>
+          <textarea id="descricaoTarefa" class="w-full p-2 border rounded"></textarea>
+        </div>
+        <div class="flex gap-2 justify-end">
+          <button type="button" id="cancelarNovaTarefa" class="px-3 py-1 text-gray-600">Cancelar</button>
+          <button type="submit" class="px-3 py-1 bg-blue-500 text-white rounded">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="modalConfirmacao" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white rounded p-4 w-80">
+      <h2 class="text-lg font-bold mb-3">Atenção!</h2>
+      <p id="mensagemConfirmacao" class="mb-4">Deseja realmente excluir esta tarefa?</p>
+      <div class="flex gap-2 justify-end">
+        <button id="cancelarAcao" class="px-3 py-1 text-gray-600">Cancelar</button>
+        <button id="confirmarAcao" class="px-3 py-1 bg-red-500 text-white rounded">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  <script src="/src/main.js"></script>
+</body>
+</html>
